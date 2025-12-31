@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LuvSuperfoods | Raw Chocolate & Honey</title>
+    <link href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            /* কালার প্যালেট */
+            --chocolate: #3E2723;
+            --chocolate-light: #5D4037;
+            --honey: #FFC107;
+            --honey-dark: #FF8F00;
+            --cream: #FFFBF0;
+            --text-dark: #2C1810;
+            --white: #ffffff;
+            --shadow: 0 15px 35px rgba(62, 39, 35, 0.1);
+            --radius: 16px;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Lato', sans-serif;
+            background-color: var(--cream);
+            color: var(--text-dark);
+            line-height: 1.6;
+        }
+
+        h1, h2, h3, h4 {
+            font-family: 'Playfair Display', serif;
+            color: var(--chocolate);
+        }
+
+        /* --- SMART BANNER --- */
+        .smart-banner {
+            background: linear-gradient(90deg, var(--chocolate) 0%, var(--chocolate-light) 100%);
+            color: var(--honey);
+            text-align: center;
+            padding: 12px;
+            font-size: 0.95rem;
+            font-weight: 700;
+        }
+        .smart-banner span { color: #fff; font-weight: 400; margin-left: 10px; }
+        .geo-icon { display: inline-block; animation: bounce 2s infinite; }
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% {transform: translateY(0);}
+            40% {transform: translateY(-5px);}
+            60% {transform: translateY(-3px);}
+        }
+
+        /* --- NAVIGATION --- */
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 8%;
+            background: rgba(255, 251, 240, 0.95);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 15px rgba(0,0,0,0.04);
+        }
+        .logo { font-size: 2rem; font-weight: 700; color: var(--chocolate); letter-spacing: 1px; }
+        .logo span { color: var(--honey-dark); }
+        .nav-links { display: flex; gap: 35px; }
+        .nav-links a { text-decoration: none; color: var(--text-dark); font-weight: 600; text-transform: uppercase; font-size: 0.8rem; letter-spacing: 1px; transition: 0.3s; }
+        .nav-links a:hover { color: var(--honey-dark); }
+        .cart-btn { background: var(--chocolate); color: white; padding: 8px 20px; border-radius: 50px; text-decoration: none; font-size: 0.9rem; }
+
+        /* --- HERO --- */
+        .hero {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            min-height: 85vh;
+            padding: 0 8%;
+            gap: 40px;
+        }
+        .hero-text { flex: 1; z-index: 2; }
+        .hero-text h1 { font-size: 4rem; line-height: 1.1; margin-bottom: 25px; }
+        .hero-text h1 span { color: var(--honey-dark); font-style: italic; }
+        .hero-text p { font-size: 1.2rem; color: var(--chocolate-light); margin-bottom: 40px; }
+        .main-btn {
+            background: linear-gradient(45deg, var(--honey), var(--honey-dark));
+            color: white; padding: 18px 45px; border-radius: 50px; text-decoration: none; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; box-shadow: 0 10px 25px rgba(255, 179, 0, 0.4); display: inline-block;
+        }
+        .hero-image { flex: 1; text-align: right; }
+        .hero-image img {
+            width: 100%;
+            max-width: 600px;
+            height: auto;
+            border-radius: 100px 100px 20px 20px;
+            box-shadow: var(--shadow);
+            border: 5px solid white;
+        }
+
+        /* --- FEATURES --- */
+        .features { display: flex; justify-content: center; gap: 30px; padding: 60px 8%; background: white; flex-wrap: wrap; }
+        .feature-box { background: var(--cream); padding: 15px 30px; border-radius: var(--radius); font-weight: bold; color: var(--chocolate); }
+
+        /* --- PRODUCTS --- */
+        .products { padding: 80px 8%; text-align: center; }
+        .section-header { margin-bottom: 50px; }
+        .section-header h2 { font-size: 3rem; margin-bottom: 10px; }
+        .product-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 40px; }
+        
+        .product-card {
+            background: white; border-radius: var(--radius); overflow: hidden; border: 1px solid rgba(0,0,0,0.03); text-align: left; transition: 0.3s;
+        }
+        .product-card:hover { transform: translateY(-10px); box-shadow: 0 20px 40px rgba(0,0,0,0.08); }
+        .badge { position: absolute; top: 15px; left: 15px; background: var(--chocolate); color: white; padding: 5px 12px; border-radius: 20px; font-size: 0.75rem; font-weight: 700; z-index: 10; }
+        
+        .product-img-wrapper { height: 300px; overflow: hidden; position: relative; background: #f0f0f0; }
+        .product-img-wrapper img { width: 100%; height: 100%; object-fit: cover; transition: 0.5s; }
+        .product-card:hover img { transform: scale(1.05); }
+
+        .product-info { padding: 25px; }
+        .product-info h3 { font-size: 1.4rem; margin-bottom: 5px; }
+        .ingredients { font-size: 0.9rem; color: #888; display: block; margin-bottom: 15px; }
+        .price-row { display: flex; justify-content: space-between; align-items: center; }
+        .price { font-size: 1.4rem; font-weight: 700; color: var(--chocolate); }
+        .add-btn { background: transparent; color: var(--chocolate); border: 2px solid var(--chocolate); padding: 8px 15px; border-radius: 30px; font-weight: 700; cursor: pointer; transition: 0.3s; }
+        .add-btn:hover { background: var(--chocolate); color: white; }
+
+        /* --- REVIEWS --- */
+        .reviews-section { background-color: var(--chocolate); color: var(--cream); padding: 80px 8%; text-align: center; }
+        .review-container { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; margin-top: 40px; }
+        .review-card { background: rgba(255,255,255,0.08); padding: 30px; border-radius: var(--radius); text-align: left; }
+        .stars { color: var(--honey); letter-spacing: 2px; }
+        .review-body { font-style: italic; margin: 15px 0; opacity: 0.9; }
+
+        footer { background: #1a0f0b; color: #888; padding: 40px 8%; text-align: center; font-size: 0.9rem; }
+
+        @media (max-width: 768px) {
+            .hero { flex-direction: column; text-align: center; }
+            .hero-text h1 { font-size: 3rem; }
+            .nav-links { display: none; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="smart-banner">
+        <span class="geo-icon">📍</span> Location: <u>California</u> detected. 
+        <span>🎉 Free Shipping on orders over $50!</span>
+    </div>
+
+    <nav>
+        <div class="logo">Luv<span>Superfoods.</span></div>
+        <div class="nav-links">
+            <a href="#">Shop</a>
+            <a href="#">Story</a>
+            <a href="#">Ingredients</a>
+            <a href="#">Contact</a>
+        </div>
+        <a href="#" class="cart-btn">Cart (0)</a>
+    </nav>
+
+    <section class="hero">
+        <div class="hero-text">
+            <h1>Raw Chocolate, <br><span>Pure Honey Luv.</span></h1>
+            <p>Experience the handcrafted fusion of dark chocolate and wildflowers. Nature's sweetest superfood.</p>
+            <a href="#" class="main-btn">Shop Collection</a>
+        </div>
+        <div class="hero-image">
+            <img src="https://images.unsplash.com/photo-1548907040-4baa42d10919?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Premium Chocolate">
+        </div>
+    </section>
+
+    <section class="features">
+        <div class="feature-box">🌱 Organic</div>
+        <div class="feature-box">🍯 Raw Honey</div>
+        <div class="feature-box">🚚 Smart Shipping</div>
+    </section>
+
+    <section class="products">
+        <div class="section-header">
+            <h2>Our Favorites</h2>
+            <p>Hand-crafted for your wellness.</p>
+        </div>
+
+        <div class="product-grid">
+            <div class="product-card">
+                <div class="badge">Best Seller</div>
+                <div class="product-img-wrapper">
+                    <img src="https://images.unsplash.com/photo-1620916297397-a4a5402a3c6c?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Lavender Dark Chocolate">
+                </div>
+                <div class="product-info">
+                    <h3>Lavender Rose</h3>
+                    <span class="ingredients">Dark Chocolate + Floral Notes</span>
+                    <div class="price-row">
+                        <span class="price">$8.50</span>
+                        <button class="add-btn">Add to Cart</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <div class="badge">Spicy</div>
+                <div class="product-img-wrapper">
+                    <img src="https://images.unsplash.com/photo-1606312619070-d48b4c652a52?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Spicy Chocolate">
+                </div>
+                <div class="product-info">
+                    <h3>Spicy Maya</h3>
+                    <span class="ingredients">Cayenne + Cinnamon</span>
+                    <div class="price-row">
+                        <span class="price">$8.50</span>
+                        <button class="add-btn">Add to Cart</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <div class="badge">New</div>
+                <div class="product-img-wrapper">
+                    <img src="https://images.unsplash.com/photo-1558642452-9d2a7deb7f62?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Pure Honey Gold">
+                </div>
+                <div class="product-info">
+                    <h3>Pure Honey Gold</h3>
+                    <span class="ingredients">Double Raw Honey + Nibs</span>
+                    <div class="price-row">
+                        <span class="price">$9.00</span>
+                        <button class="add-btn">Add to Cart</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="reviews-section">
+        <h2>What Our Tribe Says</h2>
+        <div class="review-container">
+            <div class="review-card">
+                <div class="stars">★★★★★</div>
+                <p class="review-body">"The location-based shipping discount was a great surprise! And the chocolate is smooth."</p>
+                <p class="author">— Emily R., CA</p>
+            </div>
+            <div class="review-card">
+                <div class="stars">★★★★★</div>
+                <p class="review-body">"I love the Lavender Rose. It's my daily treat without the guilt."</p>
+                <p class="author">— Mark D., NY</p>
+            </div>
+            <div class="review-card">
+                <div class="stars">★★★★★</div>
+                <p class="review-body">"Finally, a brand that uses real honey instead of fake sugar. 10/10."</p>
+                <p class="author">— Sarah K., TX</p>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2025 LuvSuperfoods. Hand-crafted with Luv.</p>
+    </footer>
+
+</body>
+</html>
